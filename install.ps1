@@ -29,6 +29,16 @@ if ($running) {
 Copy-Item -LiteralPath $srcExe -Destination $destExe -Force
 Write-Host "installed: $destExe"
 
+$shortcutPath = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\SysHUD.lnk'
+$shell = New-Object -ComObject WScript.Shell
+$shortcut = $shell.CreateShortcut($shortcutPath)
+$shortcut.TargetPath = $destExe
+$shortcut.WorkingDirectory = $dest
+$shortcut.IconLocation = "$destExe,0"
+$shortcut.Description = 'SysHUD'
+$shortcut.Save()
+Write-Host "shortcut: $shortcutPath"
+
 if (-not $NoLaunch) {
     Start-Process -FilePath $destExe
 }
