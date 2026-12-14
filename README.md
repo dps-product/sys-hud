@@ -60,7 +60,7 @@
 
 ### 下载安装
 
-1. 到 [Releases](https://github.com/dps-product/sys-hud/releases/latest) 下载 `SysHUD-v2.0.0.zip`；
+1. 到 [Releases](https://github.com/dps-product/sys-hud/releases/latest) 下载 `SysHUD-v2.0.1.zip`；
 2. 解压后双击 `syshud.exe`；
 3. 或运行 `install.ps1`，安装到 `%LOCALAPPDATA%\Programs\SysHUD`。
 
